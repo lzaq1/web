@@ -2,7 +2,7 @@ import { Globe, Mail, Linkedin, Phone, Download, Send } from 'lucide-react';
 
 export default function ProfileCard() {
   return (
-    <div className="w-full md:w-[380px] glass-card rounded-2xl overflow-hidden flex flex-col shrink-0 z-10 h-full relative">
+    <div className="w-full md:w-[380px] glass-card rounded-2xl overflow-hidden flex flex-col shrink-0 z-10 h-[600px] md:h-full relative">
       <div className="relative h-[45%] overflow-hidden profile-card-shape">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-dark-base/80 z-10 mix-blend-multiply" />
         <img
