@@ -36,31 +36,51 @@ const certifications = [
     issuer: 'Coursera',
     date: 'Aug 2025',
     icon: 'code',
+    credentialLink: 'https://www.coursera.org/account/accomplishments/professional-cert/YBKACUQ3CAWS', // Add your credential link here
   },
   {
-    title: 'Python for Data Science, AI & Development',
+    title: 'Developing AI Applications with Python and Flask',
     issuer: 'Coursera',
-    date: 'Jul 2025',
+    date: '24 July 2025',
     icon: 'code',
+    credentialLink: 'https://www.coursera.org/account/accomplishments/verify/DY4MPS2JM6EX', // Add your credential link here
   },
   {
     title: 'Machine Learning with Python',
     issuer: 'Coursera',
     date: 'Jul 2025',
     icon: 'code',
+    credentialLink: 'https://www.coursera.org/account/accomplishments/verify/6YWQPNHGP1IB', // Add your credential link here
   },
   {
     title: 'Google Data Analytics',
     issuer: 'Coursera',
     date: 'May 2025',
     icon: 'search',
+    credentialLink: 'https://www.coursera.org/account/accomplishments/professional-cert/ZYJZCAK09WCZ', // Add your credential link here
   },
   {
     title: 'The Data Analyst Course',
     issuer: 'Udemy',
     date: '2022',
     icon: 'grid_view',
+    credentialLink: '', // Add your credential link here
   },
+  {
+    title: 'IBM Data Analysis with Python',
+    issuer: 'Coursera',
+    date: '26 July 2025',
+    icon: 'grid_view',
+    credentialLink: 'https://www.coursera.org/account/accomplishments/verify/BNK8Q285DVJM', // Add your credential link here
+  },
+  {
+    title: 'Introduction to Deep Learning & Neural Networks with Keras',
+    issuer: 'Coursera',
+    date: '30 July 2025',
+    icon: 'grid_view',
+    credentialLink: 'https://www.coursera.org/account/accomplishments/verify/1GT8UIUY0P20', // Add your credential link here
+  },
+  
 ];
 
 export default function Resume() {
@@ -151,12 +171,16 @@ export default function Resume() {
                 <span className="text-xs text-gray-500 font-mono flex items-center gap-1">
                   <Calendar size={12} /> {cert.date}
                 </span>
-                <a
-                  href="#"
-                  className="text-xs font-bold text-primary hover:text-white uppercase tracking-wider flex items-center gap-1 transition-colors"
-                >
-                  View Credential
-                </a>
+                {cert.credentialLink && (
+                  <a
+                    href={cert.credentialLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-primary hover:text-white uppercase tracking-wider flex items-center gap-1 transition-colors"
+                  >
+                    View Credential
+                  </a>
+                )}
               </div>
             </div>
           ))}

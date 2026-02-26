@@ -1,54 +1,63 @@
 import { useState } from 'react';
-import { Palette, Eye, Code } from 'lucide-react';
+import { Palette, Eye, Code, X, ExternalLink, Github } from 'lucide-react';
 import clsx from 'clsx';
 import { motion, AnimatePresence } from 'motion/react';
 
 const projects = [
   {
     id: 1,
-    title: 'E-Commerce Dashboard',
-    category: 'Web App',
-    image: 'https://picsum.photos/seed/ecommerce/800/600',
-    tags: ['React', 'Node.js'],
-    desc: 'A comprehensive admin dashboard with real-time analytics, inventory tracking, and sales reporting.',
+    title: 'Chatbot RAG System',
+    category: 'Automation',
+    image: 'https://stupid-coffee-cow.myfilebase.com/ipfs/QmUW8f3b2gxKR6q6ARXR2S4dsZsV3x4sp58PjmYebQtEpR',
+    tags: ['N8n', 'VLLM', 'OpenAI'],
+    desc: 'Building a Retrieval-Augmented Generation system to enhance chatbot responses with real-time data and contextual understanding.',
+    link: 'https://github.com/LukmanZak/oaqjp-final-project-emb-ai',
+    repo: 'https://github.com/LukmanZak/oaqjp-final-project-emb-ai',
   },
   {
     id: 2,
     title: 'Finance App Redesign',
     category: 'Design',
     image: 'https://picsum.photos/seed/finance/800/600',
-    tags: ['Figma', 'UX Research'],
-    desc: 'Modernizing the user experience for a legacy banking application focusing on accessibility and speed.',
+    tags: ['Figma', 'UX Research', 'Prototyping'],
+    desc: 'Modernizing the user experience for a legacy banking application focusing on accessibility and speed. The redesign resulted in a 40% increase in user engagement.',
+    link: '#',
+    repo: '#',
   },
   {
     id: 3,
     title: 'Social Travel Platform',
     category: 'Web App',
     image: 'https://picsum.photos/seed/travel/800/600',
-    tags: ['Vue.js', 'Mapbox'],
-    desc: 'Connecting travelers with local guides through a seamless booking interface and social feed.',
+    tags: ['Vue.js', 'Mapbox', 'Firebase'],
+    desc: 'Connecting travelers with local guides through a seamless booking interface and social feed. Users can share itineraries, photos, and reviews of their trips.',
+    link: '#',
+    repo: '#',
   },
   {
     id: 4,
     title: 'Image Generator AI',
     category: 'Mobile',
     image: 'https://picsum.photos/seed/ai/800/600',
-    tags: ['Python', 'TensorFlow'],
-    desc: 'Generating unique artwork using deep learning models and natural language processing prompts.',
+    tags: ['Python', 'TensorFlow', 'React Native'],
+    desc: 'Generating unique artwork using deep learning models and natural language processing prompts. Includes a community gallery and style transfer features.',
+    link: '#',
+    repo: '#',
   },
 ];
 
-const categories = ['All', 'Web App', 'Mobile', 'Design'];
+const categories = ['All', 'Automation', 'Python', 'Production'];
 
 export default function Projects() {
   const [filter, setFilter] = useState('All');
+  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
 
-  const filteredProjects = projects.filter(
-    (p) => filter === 'All' || p.category === filter
-  );
+  const filteredProjects = filter === 'All' 
+    ? projects 
+    : projects.filter((p) => p.category === filter);
 
   return (
-    <div className="p-8 md:p-12">
+    <div className="p-8 md:p-12 relative">
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
         <div className="flex items-center">
           <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-dark-base shadow-[0_0_15px_rgba(120,204,109,0.4)] mr-4">
@@ -98,7 +107,7 @@ export default function Projects() {
               <div className="absolute inset-0 bg-gradient-to-t from-dark-base/95 via-dark-base/80 to-transparent flex flex-col justify-end p-6">
                 <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                   <div className="flex flex-wrap gap-2 mb-3">
-                    {project.tags.map((tag) => (
+                    {project.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
                         className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 rounded border border-primary/20 backdrop-blur-md"
@@ -115,12 +124,20 @@ export default function Projects() {
                       {project.desc}
                     </p>
                     <div className="flex gap-3 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150 pb-1">
-                      <button className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-primary transition-colors">
+                      <button 
+                        onClick={() => setSelectedProject(project)}
+                        className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-primary transition-colors"
+                      >
                         View Project <Eye size={14} />
                       </button>
-                      <button className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-primary transition-colors">
+                      <a 
+                        href={project.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-primary transition-colors"
+                      >
                         Code <Code size={14} />
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -129,6 +146,89 @@ export default function Projects() {
           ))}
         </AnimatePresence>
       </div>
+
+      {/* Project Details Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProject(null)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            />
+            <motion.div
+              layoutId={`project-${selectedProject.id}`}
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className="relative w-full max-w-3xl bg-dark-surface border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            >
+              <button
+                onClick={() => setSelectedProject(null)}
+                className="absolute top-4 right-4 z-10 p-2 bg-black/50 hover:bg-primary text-white hover:text-black rounded-full transition-colors backdrop-blur-md"
+              >
+                <X size={20} />
+              </button>
+              
+              <div className="h-64 md:h-80 shrink-0 relative">
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent" />
+                <div className="absolute bottom-0 left-0 p-6 md:p-8">
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    {selectedProject.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary bg-black/50 rounded-full border border-primary/20 backdrop-blur-md"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-white mb-1">
+                    {selectedProject.title}
+                  </h2>
+                  <p className="text-primary font-medium">{selectedProject.category}</p>
+                </div>
+              </div>
+
+              <div className="p-6 md:p-8 overflow-y-auto custom-scrollbar">
+                <div className="prose prose-invert max-w-none">
+                  <h3 className="text-xl font-bold text-white mb-4">About Project</h3>
+                  <p className="text-gray-300 leading-relaxed mb-8">
+                    {selectedProject.desc}
+                  </p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a
+                      href={selectedProject.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 py-3 px-6 bg-primary text-dark-base font-bold rounded-xl hover:bg-white transition-colors"
+                    >
+                      <ExternalLink size={18} /> Documentation
+                    </a>
+                    <a
+                      href={selectedProject.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 py-3 px-6 bg-white/5 text-white font-bold rounded-xl border border-white/10 hover:bg-white/10 transition-colors"
+                    >
+                      <Github size={18} /> View Code
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

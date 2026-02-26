@@ -1,6 +1,62 @@
-import { Send, Mail, Phone, MapPin } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Send, Mail, Phone, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+
+// Configuration for Contact Page Images
+// Easily add or remove images here by modifying this array
+const contactImages = [
+  {
+    id: 1,
+    url: 'https://stupid-coffee-cow.myfilebase.com/ipfs/QmaoMR2zY4BRM5yfLB3yeWse4a46C8zBLo1hVaoQsoQZ2p',
+    alt: 'Workspace Setup',
+    caption: 'New chapter unlocked'
+  },
+  {
+    id: 2,
+    url: 'https://stupid-coffee-cow.myfilebase.com/ipfs/QmfPrJkuZz6MmGe8ZZJFomTUDNGaaeeVcW9JZDhfzQPJAX',
+    alt: 'Meeting Room',
+    caption: 'Having fun journey'
+  },
+  {
+    id: 3,
+    url: 'https://stupid-coffee-cow.myfilebase.com/ipfs/QmYwQ4JNXvckSwtkRNPa4LppfN9kFJYPiZ5ELAuxhoDLxr',
+    alt: 'asas',
+    caption: 'Beach Vibes'
+  },
+  {
+    id: 4,
+    url: 'https://stupid-coffee-cow.myfilebase.com/ipfs/QmPPNzE3qn6xUZ81tsVp9s6zwmDTVKjjRNmYLzngAfnJxt',
+    alt: 'asdasd',
+    caption: 'Pikachu'
+  },
+  {
+    id: 5,
+    url: 'https://stupid-coffee-cow.myfilebase.com/ipfs/QmYX5AcPokwo5pb1BaZERJbSPSYLVXwpXvEfGhp4CrkPRy',
+    alt: 'View',
+    caption: 'Vitamin Sea'
+  }
+];
 
 export default function Contact() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev + 1) % contactImages.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev - 1 + contactImages.length) % contactImages.length);
+  };
+
+  // Auto-advance slides every 5 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % contactImages.length);
+    }, 2000);
+
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div className="p-8 md:p-12">
       <div className="flex items-center mb-10 pb-4 border-b border-white/10">
@@ -14,8 +70,8 @@ export default function Contact() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
         {[
-          { icon: Mail, title: 'Email', value: 'lukmanzakaria04@gmail.com' },
-          { icon: Phone, title: 'Phone', value: '+6285785255577' },
+          { icon: Mail, title: 'Instagram', value: '@z_luqman' },
+          { icon: Phone, title: 'Mail', value: 'LukmanZ' },
           { icon: MapPin, title: 'Location', value: 'Setiabudi, South Jakarta' },
         ].map((item) => (
           <div
@@ -35,64 +91,63 @@ export default function Contact() {
         ))}
       </div>
 
-      <div className="mb-12">
-        <h3 className="text-xl font-bold text-white mb-8 relative inline-block">Contact Form</h3>
-        <form className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="col-span-1 group">
-            <input
-              className="w-full bg-dark-base border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-[0_0_10px_rgba(120,204,109,0.2)] transition-all duration-300"
-              placeholder="Full Name"
-              type="text"
+      {/* Image Slideshow Section */}
+      <div className="relative w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden border border-white/10 bg-dark-base group">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentIndex}
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7 }}
+            className="absolute inset-0"
+          >
+            <img
+              src={contactImages[currentIndex].url}
+              alt={contactImages[currentIndex].alt}
+              className="w-full h-full object-cover"
+              referrerPolicy="no-referrer"
             />
-          </div>
-          <div className="col-span-1 group">
-            <input
-              className="w-full bg-dark-base border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-[0_0_10px_rgba(120,204,109,0.2)] transition-all duration-300"
-              placeholder="Email Address"
-              type="email"
-            />
-          </div>
-          <div className="col-span-2 group">
-            <textarea
-              className="w-full bg-dark-base border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-[0_0_10px_rgba(120,204,109,0.2)] transition-all duration-300"
-              placeholder="Your Message"
-              rows={4}
-            />
-          </div>
-          <div className="col-span-2 flex justify-start">
-            <button
-              className="relative overflow-hidden bg-transparent border-2 border-primary text-white font-bold uppercase tracking-widest text-xs px-8 py-4 rounded-full flex items-center gap-2 group hover:shadow-[0_0_20px_rgba(120,204,109,0.4)] transition-all duration-300"
-              type="submit"
-              onClick={(e) => e.preventDefault()}
-            >
-              <span className="absolute inset-0 w-full h-full bg-primary transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out z-0" />
-              <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors">
-                Send Message <Send size={16} className="group-hover:translate-x-1 transition-transform" />
-              </span>
-            </button>
-          </div>
-        </form>
-      </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-dark-base/90 via-transparent to-transparent" />
+            
+            <div className="absolute bottom-0 left-0 p-8 w-full">
+              <motion.h3 
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.3 }}
+                className="text-2xl font-bold text-white mb-2"
+              >
+                {contactImages[currentIndex].caption}
+              </motion.h3>
+            </div>
+          </motion.div>
+        </AnimatePresence>
 
-      <div className="relative w-full h-[300px] rounded-2xl overflow-hidden border border-white/10 bg-dark-base group">
-        <div className="absolute inset-0 grayscale opacity-40 group-hover:opacity-30 transition-opacity duration-500">
-           {/* Placeholder for map */}
-           <div className="w-full h-full bg-neutral-800 flex items-center justify-center">
-             <span className="text-gray-600">Map View</span>
-           </div>
-        </div>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative group-hover:scale-110 transition-transform duration-500">
-            <div className="absolute -inset-4 bg-primary/20 rounded-full blur-xl animate-pulse" />
-            <MapPin className="text-primary relative z-10 drop-shadow-[0_0_10px_rgba(120,204,109,0.8)]" size={48} />
-          </div>
-        </div>
-        <div className="absolute bottom-6 left-6 bg-dark-card/80 backdrop-blur-md p-4 rounded-lg border border-white/10 max-w-[200px] shadow-lg group-hover:border-primary/50 transition-colors duration-300">
-          <p className="text-[10px] text-primary font-bold uppercase tracking-tighter mb-1 flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            Current Base
-          </p>
-          <p className="text-xs text-white">Setiabudi, South Jakarta</p>
+        {/* Navigation Buttons */}
+        <button 
+          onClick={prevSlide}
+          className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/30 hover:bg-primary text-white hover:text-dark-base backdrop-blur-sm border border-white/10 transition-all opacity-0 group-hover:opacity-100 z-10"
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <button 
+          onClick={nextSlide}
+          className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/30 hover:bg-primary text-white hover:text-dark-base backdrop-blur-sm border border-white/10 transition-all opacity-0 group-hover:opacity-100 z-10"
+        >
+          <ChevronRight size={24} />
+        </button>
+
+        {/* Dots Indicators */}
+        <div className="absolute bottom-6 right-6 flex gap-2 z-10">
+          {contactImages.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                index === currentIndex ? 'bg-primary w-6' : 'bg-white/50 hover:bg-white'
+              }`}
+            />
+          ))}
         </div>
       </div>
     </div>

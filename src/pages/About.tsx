@@ -115,10 +115,10 @@ export default function About() {
         <div className="bg-white/[0.03] border border-white/5 p-8 rounded-xl">
           <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
             {[
-              { skill: 'Python / ML Libraries', pct: 95 },
+              { skill: 'Python / ML Libraries', pct: 100 },
               { skill: 'MLOps (Docker/FastAPI)', pct: 90 },
               { skill: 'Data Engineering (SQL/S3)', pct: 85 },
-              { skill: 'Automation (n8n)', pct: 90 },
+              { skill: 'Automation (n8n)', pct: 95 },
             ].map((item) => (
               <div key={item.skill} className="group">
                 <div className="flex justify-between mb-2">

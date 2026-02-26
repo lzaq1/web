@@ -7,7 +7,7 @@ import clsx from 'clsx';
 const navItems = [
   { to: '/', icon: User, label: 'About' },
   { to: '/resume', icon: FileText, label: 'Resume' },
-  { to: '/projects', icon: Briefcase, label: 'Works' },
+  { to: '/projects', icon: Briefcase, label: 'Projects' },
   { to: '/contact', icon: Send, label: 'Contact' },
 ];
 
