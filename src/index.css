@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #78cc6d;
+  --color-dark-base: #0f101a;
+  --color-dark-surface: #1a1c2c;
+  --color-glass-bg: rgba(30, 32, 40, 0.85);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-content-glass: rgba(255, 255, 255, 0.03);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-gray-300 min-h-screen overflow-x-hidden;
+    background: linear-gradient(135deg, #2b2d42 0%, #1a1c2c 50%, #0f101a 100%);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-glass-bg backdrop-blur-xl border border-glass-border shadow-2xl;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full hover:bg-primary transition-colors;
+  }
+
+  .profile-card-shape {
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+  }
+}
