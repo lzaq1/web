@@ -11,8 +11,8 @@ const projects = [
     image: 'https://stupid-coffee-cow.myfilebase.com/ipfs/QmUW8f3b2gxKR6q6ARXR2S4dsZsV3x4sp58PjmYebQtEpR',
     tags: ['N8n', 'VLLM', 'OpenAI'],
     desc: 'Building a Retrieval-Augmented Generation system to enhance chatbot responses with real-time data and contextual understanding.',
-    link: 'https://github.com/LukmanZak/oaqjp-final-project-emb-ai',
-    repo: 'https://github.com/LukmanZak/oaqjp-final-project-emb-ai',
+    link: 'https://github.com/LukmanZak/MLDeveloper/blob/main/Chatbot_RAG_System.ipynb',
+    repo: 'https://stupid-coffee-cow.myfilebase.com/ipfs/Qmb71r4kAgcfA7jEYJFi5uC5jF3fMvtcA15pBbaV6nZ95R',
   },
   {
     id: 2,
